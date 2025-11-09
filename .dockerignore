@@ -1,0 +1,32 @@
+# Virtual environment
+.venv
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Type checking and linting cache
+.mypy_cache
+.ruff_cache
+.pytest_cache
+
+# Output files
+rss-titles.json
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore

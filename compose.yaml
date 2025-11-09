@@ -1,0 +1,26 @@
+# Docker compose from:
+# - https://docs.astral.sh/uv/guides/integration/docker/
+# - https://docs.docker.com/compose/file-watch/
+
+services:
+  scraper:
+    build: .
+    volumes:
+      # Mount the current directory to access input files (rss-urls-1.pdf)
+      - .:/app
+      # Exclude .venv to preserve the one built in the Docker image
+      - /app/.venv
+    restart: "no"
+    develop:
+      watch:
+        - action: rebuild
+          path: ./uv.lock
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - .venv/
+            - __pycache__/
+            - .mypy_cache/
+            - .ruff_cache/
+            - .pytest_cache/
